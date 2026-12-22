@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ShopHub
 
-## Getting Started
+A multi-vendor marketplace: sellers list products, customers buy them and admins run the platform.
 
-First, run the development server:
+**Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Prisma · PostgreSQL · Auth.js v5 · Tailwind CSS v4 · PayPal · Cloudinary · Resend
+
+## Features
+
+| Role | What they can do |
+|---|---|
+| Customer | Browse products, use a cart, check out, view orders, manage a profile |
+| Seller | Apply to sell, manage products, view incoming orders, edit settings |
+| Admin | Manage users, sellers, categories, orders and disputes |
+
+- Role-based route protection for the admin, seller and customer pages
+- Google and email/password sign-in
+- Product image uploads through Cloudinary
+- Order confirmation emails through Resend
+- Prisma schema with 16 models
+
+## Run locally
+
+You need Node.js and a PostgreSQL database.
 
 ```bash
+git clone https://github.com/ARDEV04/E-Commerce-FullStack.git
+cd E-Commerce-FullStack
+npm install
+# create .env with the variables below
+npx prisma generate
+npm run db:push
+npm run db:seed
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` before seeding so the admin account doesn't use the default.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment variables
 
-## Learn More
+| Variable | Purpose |
+|---|---|
+| `DATABASE_URL` | PostgreSQL connection |
+| `AUTH_SECRET`, `NEXTAUTH_URL` | Auth.js |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google sign-in |
+| `NEXT_PUBLIC_PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, `PAYPAL_MODE` | Payments (`sandbox`) |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Image uploads |
+| `RESEND_API_KEY`, `RESEND_FROM_EMAIL` | Email |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Seeded admin account |
+| `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_APP_NAME` | App settings |
 
-To learn more about Next.js, take a look at the following resources:
+See [DEPLOYMENT.md](DEPLOYMENT.md) to deploy on Vercel with Supabase.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Known limitations
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Checkout trusts prices sent by the browser. Use PayPal sandbox only until prices are recalculated on the server.
